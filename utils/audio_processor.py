@@ -88,11 +88,3 @@ def process_input(source:str)->str:
     return chunks
      
 
-    
-
-# data=download_youtube_audio("https://www.youtube.com/watch?v=EDb37y_MhRw")
-# data_converted=convert_to_wav(data)
-
-# print(chunk_audio(data_converted))
-
-# print(process_input("https://www.youtube.com/watch?v=EDb37y_MhRw"))

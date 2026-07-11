@@ -6,7 +6,6 @@ from sarvamai import SarvamAI
 model=whisper.load_model("tiny")
 
 
-
 sarvam_key=os.getenv("SARVAM_API_KEY")
 
 client=SarvamAI(api_subscription_key=sarvam_key)
@@ -37,7 +36,6 @@ def transcribe_chunk(chunk_path:str , translate:bool=False)->str:
     result=model.transcribe(chunk_path,task=task)
     return result['text']
 
-# transcribe_chunk("downloads/chunks/chunk_1.wav")
 
 def transcribe_all_chunks(chunks:list , translate:bool=False)->str:
 

@@ -20,6 +20,32 @@ def split_transcript(transcript:str)->list:
         chunk_overlap=200
     )
 
-    return splitter.split_text(transcript )
+    return splitter.split_text(transcript)
 
+def get_summary(transcript:str)->str:
 
+    llm=get_llm()
+
+    prompt=ChatPromptTemplate.from_messages([
+        ("system","Summarize this portion of the transcript consisely"),
+        ("human","{transcript}")
+    ])
+
+    chain=prompt | llm | StrOutputParser()
+
+    chunks=split_transcript(transcript)
+
+    chunk_summaries=[chain.invoke({"transcript":chunk}) for chunk in chunks]
+
+    combined_summary="\n\n".join(chunk_summaries)
+
+    combined_prompt=ChatPromptTemplate.from_messages([
+        ("system","Combine this partial summaries into a professional summary of bullet points"),
+        ("human","{text}")
+    ])
+
+    combined_chain=RunnablePassthrough() | RunnableLambda(lambda x:{"text":x}) | combined_prompt | llm | StrOutputParser()
+
+    final_external_text=combined_chain.invoke(combined_summary)
+
+    return final_external_text
