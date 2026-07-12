@@ -12,7 +12,14 @@ transcribed_text=transcribe_all_chunks(chunks)
 
 final_summary=get_summary(transcribed_text)
 
-create_vector_db(final_summary)
+action_summary=extract_action_item(final_summary)
+key_decisions_summary=extract_key_decisions(final_summary)
+related_questions=extract_questions(final_summary)
+
+final_transcript=action_summary+key_decisions_summary+related_questions
+
+
+create_vector_db(final_transcript)
 
 print("Vector DB created successfully")
 

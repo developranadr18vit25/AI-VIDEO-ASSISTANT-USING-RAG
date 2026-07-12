@@ -1,7 +1,7 @@
 from langchain_mistralai import ChatMistralAI
 from dotenv import load_dotenv
 load_dotenv()
-from create_db import create_vector_db
+from RAG.create_db import create_vector_db
 from langchain_community.vectorstores import Chroma
 from langchain_mistralai import MistralAIEmbeddings
 import os
@@ -16,7 +16,7 @@ def get_llm():
 
 def retrieve_db_data(user_query):
 
-    db=vector_store=Chroma(
+    db=Chroma(
     persist_directory=os.path.join(os.path.dirname(os.path.dirname(__file__)), "chroma-db"),
     embedding_function=embedding_model
 )

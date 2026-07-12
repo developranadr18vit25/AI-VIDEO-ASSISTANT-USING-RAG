@@ -3,10 +3,12 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import RunnablePassthrough
 from RAG.components import get_llm
 from langchain_core.output_parsers import StrOutputParser
+from langchain.tools import tool
 
 
-
+@tool
 def execute_Rag():
+    """This tool is used to fetch data from the vector database which has a data stored about langchain and it's features , has data about action items  , has data about key decisions made and questions related to topic."""
 
     prompt = ChatPromptTemplate.from_messages([
     (
@@ -27,7 +29,7 @@ def execute_Rag():
         {
             "context":retrieve_db_data,
             "question":RunnablePassthrough()
-        } | prompt | get_llm | StrOutputParser()
+        } | prompt | get_llm() | StrOutputParser()
     )
 
     while True:
@@ -41,7 +43,7 @@ def execute_Rag():
 
         print("Bot : " , response)
 
-execute_Rag()
+# execute_Rag()
 
 
 
